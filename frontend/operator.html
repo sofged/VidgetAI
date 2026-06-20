@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Operator Console – Clinic Widget</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 1rem;
+            background: #f0f2f5;
+        }
+
+        #log {
+            border: 1px solid #ccc;
+            padding: 0.5rem;
+            height: 400px;
+            overflow-y: auto;
+            background: #fff;
+        }
+
+        #msg {
+            width: 80%;
+            padding: 0.4rem;
+        }
+
+        #send {
+            padding: 0.4rem 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Operator Console</h2>
+    <div id="log"></div>
+    <input id="msg" placeholder="Ответ клиенту..." />
+    <button id="send">Отправить</button>
+
+    <script>
+        const log = document.getElementById('log');
+        const msgInput = document.getElementById('msg');
+        const sendBtn = document.getElementById('send');
+
+        // Connect to the WS endpoint (adjust host if needed)
+        const ws = new WebSocket('ws://localhost:8080/ws/operator');
+
+        ws.addEventListener('open', () => {
+            log.innerHTML += '<div><em>Подключено к серверу</em></div>';
+        });
+
+        ws.addEventListener('message', ev => {
+            try {
+                const data = JSON.parse(ev.data);
+                if (data.from === 'user') {
+                    log.innerHTML += `<div><strong>Клиент:</strong> ${data.content}</div>`;
+                } else if (data.from === 'system') {
+                    // Тот самый вывод системных сообщений красным цветом
+                    log.innerHTML += `<div style="color: red; margin: 5px 0;"><em><strong>Система:</strong> ${data.content}</em></div>`;
+                }
+            } catch (_) { /* ignore malformed */ }
+        });
+
+        ws.addEventListener('close', () => {
+            log.innerHTML += '<div><em>Соединение закрыто</em></div>';
+        });
+
+        sendBtn.addEventListener('click', () => {
+            const txt = msgInput.value.trim();
+            if (!txt) return;
+            // Send operator’s reply to the backend
+            ws.send(JSON.stringify({ content: txt }));
+            log.innerHTML += `<div><strong>Оператор:</strong> ${txt}</div>`;
+            msgInput.value = '';
+        });
+
+        // Allow Enter key to send
+        msgInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') sendBtn.click();
+        });
+    </script>
+</body>
+
+</html>

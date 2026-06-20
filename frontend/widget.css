@@ -1,0 +1,111 @@
+/* widget.css – minimal modern chat widget styling */
+
+/* Chat button */
+#chatBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #2c3e50;
+    color: #fff;
+    font-size: 1.5rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+#chatBtn:hover {background: #34495e;}
+
+/* Chat container */
+#chatContainer {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 320px;
+    max-height: 500px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    display: none; /* hidden initially */
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+#chatHeader {
+    background: #2c3e50;
+    color: #fff;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+#chatMessages {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    overflow-y: auto;
+    background: #f9f9f9;
+}
+
+/* Custom scrollbar (WebKit) */
+#chatMessages::-webkit-scrollbar {
+    width: 6px;
+}
+#chatMessages::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 3px;
+}
+
+/* Message bubbles */
+.userMsg, .assistantMsg {
+    max-width: 85%;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+.userMsg {
+    background: #2c3e50;
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+.assistantMsg {
+    background: #e0e0e0;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+#chatInputWrapper {
+    display: flex;
+    padding: 0.5rem;
+    border-top: 1px solid #ddd;
+    background: #fff;
+}
+#chatInput {
+    flex: 1;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+#sendBtn {
+    margin-left: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    background: #2c3e50;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#sendBtn:hover {background: #34495e;}
